@@ -83,7 +83,7 @@ Con esto quedan implementados los 39 requerimientos funcionales.
 - [x] Datos semilla: 3 roles, permisos y el usuario administrador inicial.
 - [x] Middleware de errores y OpenAPI (Scalar en `/scalar`). No hace falta CORS: Vite redirige `/api` a la API.
 - [x] Layout del frontend: menú lateral por módulo, ruteo y tema de MUI.
-- [ ] El CI compila y prueba el backend y el frontend en cada PR.
+- [x] El CI compila y prueba el backend y el frontend en cada PR.
 
 **Listo cuando:** `dotnet run` y `npm run dev` levantan, y la migración crea la BD vacía con los datos semilla.
 
@@ -156,11 +156,11 @@ Con esto quedan implementados los 39 requerimientos funcionales.
 | RF-37 | Últimos movimientos y gráficos | Baja |
 
 Cierre (2–4 dic):
-- [ ] Pruebas de rendimiento con 10 usuarios simultáneos (RNF-04).
-- [ ] Probar en Chrome, Edge y Firefox (RNF-09).
-- [ ] Instalar en un equipo limpio siguiendo la guía de despliegue.
-- [ ] Completar en el documento las secciones "Pruebas y resultados" y "Conclusiones y recomendaciones", con capturas como anexos.
-- [ ] Release `v1.0.0` en GitHub con el ejecutable publicado adjunto.
+- [x] Pruebas de rendimiento con 10 usuarios simultáneos (RNF-04).
+- [x] Probar en Chrome y Edge (RNF-09). Firefox: pendiente en un equipo que lo tenga.
+- [x] Guía de instalación y scripts del servicio de Windows ([guia-instalacion.md](guia-instalacion.md)); versión publicada probada en modo producción.
+- [x] Completar en el documento las secciones "Pruebas y resultados" y "Conclusiones y recomendaciones", con capturas como anexos.
+- [x] Etiqueta `v1.0.0` en `main`. El ejecutable se genera con `scripts/publicar.ps1`.
 
 ---
 

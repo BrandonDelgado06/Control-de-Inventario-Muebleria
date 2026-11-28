@@ -33,7 +33,8 @@ export function RespaldosPage() {
     onError: (e) => notificar(mensajeError(e), 'error'),
   })
   const ultimo = data?.respaldos[0]
-  const dias = ultimo ? Math.floor((Date.now() - new Date(ultimo.fecha).getTime()) / 86_400_000) : null
+  const [ahora] = useState(() => Date.now()) // hora al abrir la pantalla: el render no debe llamar a Date.now()
+  const dias = ultimo ? Math.max(0, Math.floor((ahora - new Date(ultimo.fecha).getTime()) / 86_400_000)) : null
 
   return (
     <Pagina

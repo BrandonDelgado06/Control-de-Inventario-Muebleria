@@ -127,7 +127,7 @@ export function Layout() {
         })}
       </Box>
       <Divider />
-      <Typography variant="caption" color="text.secondary" sx={{ px: 2.5, py: 1.5 }}>Control de Inventario Mueblería · v0.4</Typography>
+      <Typography variant="caption" color="text.secondary" sx={{ px: 2.5, py: 1.5 }}>Control de Inventario Mueblería · v1.0</Typography>
     </Box>
   )
 

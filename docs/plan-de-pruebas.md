@@ -1,16 +1,16 @@
-# Plan y resultados de pruebas · Avance 2
+# Plan y resultados de pruebas · Versión 1.0
 
 **Fecha de ejecución:** 9 de noviembre de 2026 · **Equipo:** Windows 11, SQL Server 2022 Developer, .NET 10.0.14, Node.js 26
-**Rama:** `test/avance-2-pruebas` · actualizado el 10 de noviembre de 2026 en `feature/RF-pendientes` (RF-08, 11, 13, 15, 26 a 29 y 33)
+**Rama:** `test/avance-2-pruebas` · actualizado el 10 de noviembre de 2026 en `feature/RF-pendientes` (RF-08, 11, 13, 15, 26 a 29 y 33) · cierre del 27 de noviembre de 2026 en `chore/cierre-v1.0` (RF-01 por inactividad, Edge y versión publicada)
 
 ## Resumen
 
 | Nivel | Qué prueba | Herramientas | Pruebas | Resultado |
 |---|---|---|---:|---|
 | Unitarias | Reglas de negocio y servicios, con una base de datos en memoria | xUnit, FluentAssertions, EF Core InMemory | 74 | 74 correctas |
-| Integración | La API completa contra SQL Server real (base `MuebleriaInventario_Pruebas`, que se crea de cero en cada ejecución) | xUnit, WebApplicationFactory, SQL Server 2022 | 33 | 33 correctas |
+| Integración | La API completa contra SQL Server real (base `MuebleriaInventario_Pruebas`, que se crea de cero en cada ejecución) | xUnit, WebApplicationFactory, SQL Server 2022 | 34 | 34 correctas |
 | Frontend | Formato de datos y mensajes de error que ve el usuario | Vitest | 12 | 12 correctas |
-| **Total** | | | **119** | **119 correctas** |
+| **Total** | | | **120** | **120 correctas** |
 
 La suite de integración se ejecutó 6 veces seguidas sin fallos, para descartar resultados inestables en las pruebas de concurrencia.
 
@@ -75,6 +75,8 @@ Formato de la Tabla 7 del machote. En la columna "Automatizada", **U** = unitari
 | CP-43 · RF-28 | Abrir un conteo por ubicación y otro que se cruza con el primero | El primero guarda la existencia del sistema de cada artículo; el segundo se rechaza | **Cumple** | U e I |
 | CP-44 · RF-29 | Contar 2 lijas menos mientras salen 5 al taller; aplicar sin terminar; aplicar como encargado | Sin terminar se rechaza ("Faltan contar…"); el encargado recibe 403; el administrador aplica: existencia 13 (no 18), un solo ajuste "Conteo físico #n: diferencia -2", la columna calculada `diferencia` da -2 y queda en la bitácora | **Cumple** | U e I |
 | CP-45 · RF-33 | Reporte de movimientos filtrado por artículo y responsable | Muestra solo esas filas y los filtros aparecen en el encabezado | **Cumple** | I |
+| CP-46 · RF-01 | Usar la sesión a los 20 y a los 45 minutos del ingreso; luego dejarla 31 minutos sin uso (reloj de la API adelantado en la prueba) | Sigue activa mientras se usa (expiración deslizante); después de 31 minutos sin actividad responde 401 | **Cumple** | I |
+| CP-47 · RNF-09 | Recorrer las 18 pantallas en Microsoft Edge 158 sobre la versión publicada (`scripts/publicar.ps1`, modo producción, un solo puerto) | Todas cargan, sin errores de consola, excepciones ni respuestas 5xx | **Cumple** (Chrome y Edge) | Manual con script |
 
 ### Detalle de rendimiento (RNF-04)
 
@@ -102,6 +104,6 @@ Defectos encontrados antes, en pruebas manuales del avance (ya corregidos): el p
 
 ## Lo que todavía no cubren
 
-- **Navegadores (RNF-09):** la revisión en Chrome, Edge y Firefox es manual. Hasta ahora se revisó en Chrome (panel del navegador); faltan Edge y Firefox.
-- **Usabilidad (RNF-05):** requiere una prueba con una persona del taller.
-- **Cierre por inactividad de 30 minutos (RF-01):** está configurado, pero no hay una prueba automática que espere 30 minutos.
+- **Firefox (RNF-09):** el sistema se revisó en Chrome y en Edge (CP-47). Firefox no está instalado en el equipo de desarrollo; falta abrirlo una vez en un equipo que lo tenga. El frontend usa solo funciones estándar que Firefox soporta.
+- **Usabilidad (RNF-05):** requiere una prueba con una persona del taller, con la hoja de tareas de [prueba-usabilidad.md](prueba-usabilidad.md).
+- **Instalación en el equipo del taller:** la versión publicada se probó en modo producción en el equipo de desarrollo (CP-47). La instalación como servicio con SQL Server Express se hace en el taller siguiendo la [guía de instalación](guia-instalacion.md).
