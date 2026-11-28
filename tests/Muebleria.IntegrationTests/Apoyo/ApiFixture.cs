@@ -1,6 +1,8 @@
 using System.Net.Http.Json;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Data.SqlClient;
 
 namespace Muebleria.IntegrationTests.Apoyo;
@@ -20,6 +22,9 @@ public sealed class ApiFixture : WebApplicationFactory<Program>, IAsyncLifetime
     public string Conexion { get; } = Environment.GetEnvironmentVariable("PRUEBAS_SQL")
         ?? "Server=.;Database=MuebleriaInventario_Pruebas;Trusted_Connection=True;TrustServerCertificate=True";
 
+    /// <summary>Reloj que usa la API (la cookie de sesión vence según esta hora).</summary>
+    public RelojPruebas Reloj { get; } = new();
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("Pruebas");
@@ -30,6 +35,7 @@ public sealed class ApiFixture : WebApplicationFactory<Program>, IAsyncLifetime
         builder.UseSetting("Seed:EncargadoContrasena", ClaveEncargado);
         builder.UseSetting("Seed:TrabajadorContrasena", ClaveTrabajador);
         builder.UseSetting("Fotos:Carpeta", Path.Combine(Path.GetTempPath(), "muebleria-pruebas-fotos"));
+        builder.ConfigureTestServices(s => s.AddSingleton<TimeProvider>(Reloj));
     }
 
     public async Task InitializeAsync()

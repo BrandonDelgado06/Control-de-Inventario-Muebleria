@@ -9,12 +9,16 @@ Proyecto final de **ISB-32 Programación Avanzada**, Universidad Internacional S
 | Backend | ASP.NET Core 10 (C# 14) + EF Core |
 | Frontend | React 19 + TypeScript + Vite + MUI |
 | Base de datos | SQL Server 2022 (Developer en desarrollo, Express en el taller) |
-| Entrega | 4 de diciembre de 2026 |
+| Versión | 1.0.0 · entrega final el 4 de diciembre de 2026 |
 
 ## Documentación
 
 - [Propuesta técnica](docs/propuesta-tecnica.md): arquitectura, estructura de carpetas, modelo de datos y permisos.
+- [Diseño de los módulos de control](docs/diseno-modulos-control.md): solicitudes, alertas, reportes, respaldos, bajas e inventario físico.
 - [Roadmap](docs/roadmap.md): sprints, trazabilidad de RF y riesgos.
+- [Plan y resultados de pruebas](docs/plan-de-pruebas.md): 120 pruebas automatizadas, casos CP-01 a CP-47 y defectos corregidos.
+- [Guía de instalación en el taller](docs/guia-instalacion.md): SQL Server Express, servicio de Windows, red local y respaldo semanal.
+- [Prueba de usabilidad](docs/prueba-usabilidad.md): hoja de tareas para una persona del taller (RNF-05).
 - [Guía de trabajo en GitHub](CONTRIBUTING.md): ramas, commits, PR y configuración del repositorio.
 - Diagramas: [casos de uso](docs/diagramas/casos-de-uso.png) · [entidad-relación](docs/diagramas/entidad-relacion.png)
 
@@ -31,7 +35,7 @@ Abre dos ventanas, **Inventario - API** e **Inventario - Web**, y luego el naveg
 | Herramienta | Versión |
 |---|---|
 | SDK de .NET | 10.0.100 o superior (fijado en `global.json`) |
-| Node.js | 22 LTS o superior |
+| Node.js | 26 o superior |
 | SQL Server | 2022, Developer o Express. Los ejemplos usan la instancia por defecto (`.`); con Express usar `.\SQLEXPRESS` |
 | Visual Studio Code | Con las extensiones de `.vscode/extensions.json` |
 
@@ -41,12 +45,6 @@ Abre dos ventanas, **Inventario - API** e **Inventario - Web**, y luego el naveg
 git clone https://github.com/BrandonDelgado06/Control-de-Inventario-Muebleria.git
 cd Control-de-Inventario-Muebleria
 git checkout develop
-```
-
-Solo la primera vez (Sprint 0), una persona genera los proyectos y los sube:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\crear-proyectos.ps1
 ```
 
 Para desarrollar:
@@ -84,3 +82,21 @@ sqlcmd -S . -E -C -Q "DROP DATABASE MuebleriaInventario"
 ```
 
 Documentación de la API (solo en desarrollo): http://localhost:5000/scalar
+
+## Pruebas
+
+```powershell
+dotnet test tests\Muebleria.UnitTests          # 74 unitarias
+dotnet test tests\Muebleria.IntegrationTests   # 34 de integración (usan la base MuebleriaInventario_Pruebas, nunca la de desarrollo)
+cd srcrontend; npm test                      # 12 del frontend
+```
+
+El CI de GitHub (`.github/workflows/ci.yml`) ejecuta las tres suites en cada push y Pull Request a `develop` y `main`, con SQL Server 2022 en un contenedor.
+
+## Instalar en el taller
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\publicar.ps1
+```
+
+Genera la carpeta `publicado` con un ejecutable que no necesita .NET instalado y con los scripts de instalación. En el equipo del taller se instala como servicio de Windows con `instalar-servicio.ps1`. Los pasos completos están en la [guía de instalación](docs/guia-instalacion.md).
