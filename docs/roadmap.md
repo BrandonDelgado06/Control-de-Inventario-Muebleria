@@ -6,6 +6,61 @@ El plan se divide en sprints de una semana. Cada sprint termina con un merge de 
 
 Prioridad: los RF de prioridad **Alta** van primero. Si el tiempo no alcanza, se recortan primero los de prioridad **Baja** (RF-06, RF-36 y RF-37).
 
+## Entregas al profesor
+
+Antes de la entrega final hay dos avances. Los sprints se acomodan a ellos:
+
+| Entrega | Fecha | Qué se presenta | Estado |
+|---|---|---|---|
+| **Avance 1** | por confirmar | Código funcional parcial: base de datos completa y los módulos de seguridad, catálogo y movimientos funcionando de punta a punta | Listo para revisar (rama `chore/sprint0-proyectos`) |
+| **Avance 2** | por confirmar | Pruebas: unitarias, de integración y plan de pruebas manuales con evidencias, más los módulos del sprint 3 | Pendiente |
+| **Entrega final** | 4 dic | Sistema completo, reportes, respaldos, documento final | Pendiente |
+
+### Contenido del avance 1
+
+**Base de datos (completa):** las 19 tablas del modelo ([propuesta-tecnica.md §5](propuesta-tecnica.md#5-modelo-de-datos)) con los nombres del diccionario de datos (`ARTICULO`, `id_articulo`, `stock_actual`…), llaves foráneas sin borrado en cascada, restricciones `CHECK` (existencia ≥ 0, cantidades > 0), `rowversion` en `ARTICULO`, índices únicos y la columna calculada `diferencia` del conteo físico. Se crea con la migración `Inicial` y se llena con datos de ejemplo del taller.
+
+**Módulos funcionando (API + pantallas):**
+
+| Módulo | RF | Qué se puede mostrar |
+|---|---|---|
+| Usuarios y accesos | RF-01, RF-02, RNF-01, RNF-02 | Login, cierre por inactividad (30 min), usuarios y roles; un trabajador recibe 403 si llama a un endpoint de administrador |
+| Bitácora | RF-03, RF-04 | Cada creación, edición y movimiento queda registrado solo; consulta con filtros |
+| Ubicaciones | RF-05, RF-06 | Crear, editar, desactivar (no deja si tiene artículos) y ver qué hay en cada una |
+| Catálogo | RF-07, RF-08, RF-09 | Categorías con campos personalizados (grano, espesor, especie), artículos con otros nombres (alias) y búsqueda por ellos |
+| Inventario por tipo | RF-10, RF-12, RF-14, RF-15 | Filtro por tipo y por unidad de medida; acabados exigen lote y vencimiento |
+| Movimientos | RF-19, RF-20, RF-21, RF-22, RNF-06 | Entradas, salidas (no permite stock negativo), ajustes solo del administrador e historial |
+| Panel | RF-36 (inicial) | Totales, artículos bajo el mínimo y últimos movimientos |
+
+**Queda para después:** fotografía del artículo (la columna ya existe), RF-11 en pantalla (el historial de estado ya se guarda), bajas y mermas (RF-26, RF-27) e inventario físico (RF-28, RF-29).
+
+### Agregado después del avance 1 (rama `feature/RF-23-39-solicitudes-alertas-reportes-respaldos`)
+
+| Módulo | RF | Estado |
+|---|---|---|
+| Solicitudes de materiales | RF-23, RF-24, RF-25 | Hecho |
+| Herramientas de instalación | RF-16, RF-17, RF-18 | Hecho |
+| Alertas | RF-30, RF-31, RF-32 (+ aviso de respaldo, RNF-07) | Hecho |
+| Reportes con PDF y Excel | RF-33, RF-34, RF-35 | Hecho |
+| Panel principal | RF-36, RF-37 | Hecho |
+| Respaldo y restauración | RF-38, RF-39 | Hecho |
+
+El diseño de estos módulos está en [diseno-modulos-control.md](diseno-modulos-control.md).
+
+### Requerimientos que faltaban (rama `feature/RF-pendientes`)
+
+| Módulo | RF | Estado |
+|---|---|---|
+| Fotografía del artículo | RF-08 | Hecho: JPG, PNG o WEBP de hasta 3 MB, guardada en `App_Data/fotos` |
+| Historial de estados en pantalla | RF-11 | Hecho: en la ficha de cada artículo |
+| Acabados por lote | RF-13 | Hecho: pantalla agrupada por producto, el lote que vence primero arriba |
+| Consulta de materia prima por unidad | RF-15 | Hecho: filtro "Unidad" en Artículos |
+| Bajas y mermas | RF-26, RF-27 | Hecho |
+| Inventario físico | RF-28, RF-29 | Hecho: conteo por ubicación o categoría; el administrador aplica las diferencias como ajustes |
+| Filtros de artículo y responsable en reportes | RF-33 | Hecho |
+
+Con esto quedan implementados los 39 requerimientos funcionales.
+
 ## Resumen
 
 | Sprint | Fechas | Objetivo | Versión |
@@ -20,14 +75,15 @@ Prioridad: los RF de prioridad **Alta** van primero. Si el tiempo no alcanza, se
 
 ## Sprint 0 · Base del proyecto (4–8 nov)
 
-- [ ] Instalar el SDK de .NET 10, Node.js 22 LTS y SQL Server 2025 en los equipos del equipo.
+- [x] Instalar el SDK de .NET 10 y Node.js LTS (hecho el 4 nov). Se usa SQL Server 2022 en desarrollo.
+- [x] Versión de SQL Server: 2022 (el trabajo escrito ya se actualizó).
 - [ ] Crear el repositorio con esta estructura, configurar la protección de ramas y crear las etiquetas y los milestones ([CONTRIBUTING.md](../CONTRIBUTING.md)).
-- [ ] Ejecutar `scripts/crear-proyectos.ps1`: solución .NET de 4 capas, 2 proyectos de pruebas y el proyecto Vite.
-- [ ] `AppDbContext` con **todas** las entidades del modelo ([propuesta-tecnica.md §5](propuesta-tecnica.md#5-modelo-de-datos)) y la migración `Inicial`.
-- [ ] Datos semilla: 3 roles, permisos y el usuario administrador inicial.
-- [ ] Middleware de errores, OpenAPI y CORS solo para desarrollo.
-- [ ] Layout del frontend: menú lateral por módulo, ruteo y tema de MUI.
-- [ ] El CI compila y prueba el backend y el frontend en cada PR.
+- [x] Ejecutar `scripts/crear-proyectos.ps1`: solución .NET de 4 capas, 2 proyectos de pruebas y el proyecto Vite.
+- [x] `AppDbContext` con **todas** las entidades del modelo ([propuesta-tecnica.md §5](propuesta-tecnica.md#5-modelo-de-datos)) y la migración `Inicial`.
+- [x] Datos semilla: 3 roles, permisos y el usuario administrador inicial.
+- [x] Middleware de errores y OpenAPI (Scalar en `/scalar`). No hace falta CORS: Vite redirige `/api` a la API.
+- [x] Layout del frontend: menú lateral por módulo, ruteo y tema de MUI.
+- [x] El CI compila y prueba el backend y el frontend en cada PR.
 
 **Listo cuando:** `dotnet run` y `npm run dev` levantan, y la migración crea la BD vacía con los datos semilla.
 
@@ -100,11 +156,11 @@ Prioridad: los RF de prioridad **Alta** van primero. Si el tiempo no alcanza, se
 | RF-37 | Últimos movimientos y gráficos | Baja |
 
 Cierre (2–4 dic):
-- [ ] Pruebas de rendimiento con 10 usuarios simultáneos (RNF-04).
-- [ ] Probar en Chrome, Edge y Firefox (RNF-09).
-- [ ] Instalar en un equipo limpio siguiendo la guía de despliegue.
-- [ ] Completar en el documento las secciones "Pruebas y resultados" y "Conclusiones y recomendaciones", con capturas como anexos.
-- [ ] Release `v1.0.0` en GitHub con el ejecutable publicado adjunto.
+- [x] Pruebas de rendimiento con 10 usuarios simultáneos (RNF-04).
+- [x] Probar en Chrome y Edge (RNF-09). Firefox: pendiente en un equipo que lo tenga.
+- [x] Guía de instalación y scripts del servicio de Windows ([guia-instalacion.md](guia-instalacion.md)); versión publicada probada en modo producción.
+- [x] Completar en el documento las secciones "Pruebas y resultados" y "Conclusiones y recomendaciones", con capturas como anexos.
+- [x] Etiqueta `v1.0.0` en `main`. El ejecutable se genera con `scripts/publicar.ps1`.
 
 ---
 

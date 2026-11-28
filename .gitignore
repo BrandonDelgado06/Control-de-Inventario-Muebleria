@@ -42,3 +42,9 @@ database/backups/*
 !.vscode/settings.json
 Thumbs.db
 .DS_Store
+
+# Claves de sesión de ASP.NET Core (se generan en cada equipo)
+src/backend/Muebleria.Api/App_Data/
+
+# Versión publicada para el taller (scripts/publicar.ps1)
+publicado/
