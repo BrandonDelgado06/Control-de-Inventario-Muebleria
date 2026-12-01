@@ -1,16 +1,16 @@
 # Plan y resultados de pruebas · Versión 1.0
 
 **Fecha de ejecución:** 9 de noviembre de 2026 · **Equipo:** Windows 11, SQL Server 2022 Developer, .NET 10.0.14, Node.js 26
-**Rama:** `test/avance-2-pruebas` · actualizado el 10 de noviembre de 2026 en `feature/RF-pendientes` (RF-08, 11, 13, 15, 26 a 29 y 33) · cierre del 27 de noviembre de 2026 en `chore/cierre-v1.0` (RF-01 por inactividad, Edge y versión publicada)
+**Rama:** `test/avance-2-pruebas` · actualizado el 10 de noviembre de 2026 en `feature/RF-pendientes` (RF-08, 11, 13, 15, 26 a 29 y 33) · cierre del 27 de noviembre de 2026 en `chore/cierre-v1.0` (RF-01 por inactividad, Edge y versión publicada) · 30 de noviembre de 2026 en `test/rf-casos-faltantes` (CP-48 a CP-52)
 
 ## Resumen
 
 | Nivel | Qué prueba | Herramientas | Pruebas | Resultado |
 |---|---|---|---:|---|
 | Unitarias | Reglas de negocio y servicios, con una base de datos en memoria | xUnit, FluentAssertions, EF Core InMemory | 74 | 74 correctas |
-| Integración | La API completa contra SQL Server real (base `MuebleriaInventario_Pruebas`, que se crea de cero en cada ejecución) | xUnit, WebApplicationFactory, SQL Server 2022 | 34 | 34 correctas |
+| Integración | La API completa contra SQL Server real (base `MuebleriaInventario_Pruebas`, que se crea de cero en cada ejecución) | xUnit, WebApplicationFactory, SQL Server 2022 | 39 | 39 correctas |
 | Frontend | Formato de datos y mensajes de error que ve el usuario | Vitest | 12 | 12 correctas |
-| **Total** | | | **120** | **120 correctas** |
+| **Total** | | | **125** | **125 correctas** |
 
 La suite de integración se ejecutó 6 veces seguidas sin fallos, para descartar resultados inestables en las pruebas de concurrencia.
 
@@ -77,6 +77,11 @@ Formato de la Tabla 7 del machote. En la columna "Automatizada", **U** = unitari
 | CP-45 · RF-33 | Reporte de movimientos filtrado por artículo y responsable | Muestra solo esas filas y los filtros aparecen en el encabezado | **Cumple** | I |
 | CP-46 · RF-01 | Usar la sesión a los 20 y a los 45 minutos del ingreso; luego dejarla 31 minutos sin uso (reloj de la API adelantado en la prueba) | Sigue activa mientras se usa (expiración deslizante); después de 31 minutos sin actividad responde 401 | **Cumple** | I |
 | CP-47 · RNF-09 | Recorrer las 18 pantallas en Microsoft Edge 158 sobre la versión publicada (`scripts/publicar.ps1`, modo producción, un solo puerto) | Todas cargan, sin errores de consola, excepciones ni respuestas 5xx | **Cumple** (Chrome y Edge) | Manual con script |
+| CP-48 · RF-05, RF-06 | Crear una ubicación, registrar un artículo en ella y consultarla; repetir el nombre; el trabajador intenta crear otra | La ubicación lista solo ese artículo y cuenta 1; el nombre repetido se rechaza; el trabajador recibe 403 | **Cumple** | I |
+| CP-49 · RF-04 | Filtrar la bitácora por módulo "Ubicaciones" y por el nombre de la ubicación creada; el mismo texto en otro módulo | Una sola fila "Crear ubicación …" con su usuario; en otro módulo, ninguna | **Cumple** | I |
+| CP-50 · RF-10 | Registrar un formón nuevo con 3 unidades; registrar una lija sin número de grano | El formón queda como herramienta en estado Nueva con 3 unidades; la lija se rechaza (campo obligatorio) | **Cumple** | I |
+| CP-51 · RF-14, RF-22 | Registrar madera de cedro con 12 piezas; sacar 5 y luego entrar 8 | Existencia final 15; el historial muestra Entrada 7→15, Salida 12→7 y Entrada 0→12, cada una con su usuario | **Cumple** | I |
+| CP-52 · RF-09 | Buscar "taladro de batería"; editar nombre, estado y otros nombres de un serrucho; el trabajador intenta editar | Encuentra INS-TAL-01; la edición se guarda sin cambiar la existencia (4) y el nuevo otro nombre se puede buscar; el trabajador recibe 403 | **Cumple** | I |
 
 ### Detalle de rendimiento (RNF-04)
 
