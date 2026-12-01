@@ -16,7 +16,7 @@ Proyecto final de **ISB-32 Programación Avanzada**, Universidad Internacional S
 - [Propuesta técnica](docs/propuesta-tecnica.md): arquitectura, estructura de carpetas, modelo de datos y permisos.
 - [Diseño de los módulos de control](docs/diseno-modulos-control.md): solicitudes, alertas, reportes, respaldos, bajas e inventario físico.
 - [Roadmap](docs/roadmap.md): sprints, trazabilidad de RF y riesgos.
-- [Plan y resultados de pruebas](docs/plan-de-pruebas.md): 120 pruebas automatizadas, casos CP-01 a CP-47 y defectos corregidos.
+- [Plan y resultados de pruebas](docs/plan-de-pruebas.md): 125 pruebas automatizadas, casos CP-01 a CP-52 y defectos corregidos.
 - [Guía de instalación en el taller](docs/guia-instalacion.md): SQL Server Express, servicio de Windows, red local y respaldo semanal.
 - [Prueba de usabilidad](docs/prueba-usabilidad.md): hoja de tareas para una persona del taller (RNF-05).
 - [Guía de trabajo en GitHub](CONTRIBUTING.md): ramas, commits, PR y configuración del repositorio.
@@ -87,7 +87,7 @@ Documentación de la API (solo en desarrollo): http://localhost:5000/scalar
 
 ```powershell
 dotnet test tests\Muebleria.UnitTests          # 74 unitarias
-dotnet test tests\Muebleria.IntegrationTests   # 34 de integración (usan la base MuebleriaInventario_Pruebas, nunca la de desarrollo)
+dotnet test tests\Muebleria.IntegrationTests   # 39 de integración (usan la base MuebleriaInventario_Pruebas, nunca la de desarrollo)
 cd srcrontend; npm test                      # 12 del frontend
 ```
 
