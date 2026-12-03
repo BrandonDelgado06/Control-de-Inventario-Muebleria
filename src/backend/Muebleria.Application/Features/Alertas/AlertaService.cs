@@ -79,7 +79,7 @@ public class AlertaService(IAppDbContext db, IRespaldos respaldos, IUsuarioActua
     public async Task<int> ConfigurarAsync(ConfigAlertasRequest req, CancellationToken ct)
     {
         var c = await db.Configuraciones.FindAsync([ClaveDias], ct);
-        if (c is null) db.Configuraciones.Add(c = new Configuracion { Clave = ClaveDias, Descripcion = "Días de anticipación para avisar que un producto de acabado está por vencer (RF-31)." });
+        if (c is null) db.Configuraciones.Add(c = new Configuracion { Clave = ClaveDias, Descripcion = "Días de anticipación para avisar que un producto de acabado está por vencer." });
         var anterior = c.Valor;
         c.Valor = req.DiasAnticipacion.ToString();
         db.Bitacoras.Add(new Bitacora
@@ -97,7 +97,7 @@ public class AlertaService(IAppDbContext db, IRespaldos respaldos, IUsuarioActua
         if (ultimo is null) return new AlertaRespaldoDto(null, null, "Todavía no se ha generado ninguna copia de seguridad.");
         var diasDesde = (int)(DateTime.Today - ultimo.Value.Date).TotalDays;
         return diasDesde >= DiasRespaldo
-            ? new AlertaRespaldoDto(ultimo, diasDesde, $"El último respaldo tiene {diasDesde} días. Se recomienda al menos uno por semana (RNF-07).")
+            ? new AlertaRespaldoDto(ultimo, diasDesde, $"El último respaldo tiene {diasDesde} días. Se recomienda al menos uno por semana.")
             : null;
     }
 }
