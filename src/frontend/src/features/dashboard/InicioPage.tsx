@@ -72,7 +72,7 @@ export function InicioPage() {
           <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', lg: '3fr 2fr' } }}>
             <Paper sx={{ minWidth: 0, p: 2 }}>
               <Typography variant="h2">Consumo de materiales</Typography>
-              <Typography variant="body2" color="text.secondary">Salidas por categoría en los últimos 30 días (RF-37).</Typography>
+              <Typography variant="body2" color="text.secondary">Salidas por categoría en los últimos 30 días.</Typography>
               {data.consumoPorCategoria.length === 0 ? <Vacio>Todavía no hay salidas en los últimos 30 días.</Vacio> : (
                 <BarChart
                   key={theme.palette.mode}   // el gráfico guarda sus colores al montarse: se redibuja al cambiar de modo

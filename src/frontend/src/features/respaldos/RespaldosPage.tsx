@@ -46,7 +46,7 @@ export function RespaldosPage() {
         {dias === null
           ? <Alert severity="warning">Todavía no hay ninguna copia de seguridad. Genera la primera ahora.</Alert>
           : dias >= 7
-            ? <Alert severity="warning">El último respaldo tiene {dias} días. Se recomienda al menos uno por semana (RNF-07).</Alert>
+            ? <Alert severity="warning">El último respaldo tiene {dias} días. Se recomienda al menos uno por semana.</Alert>
             : <Alert severity="success">Último respaldo: {fmtFechaHora(ultimo!.fecha)}{dias === 0 ? ' (hoy)' : ` (hace ${dias} día${dias === 1 ? '' : 's'})`}.</Alert>}
 
         <Paper sx={{ p: 2 }}>

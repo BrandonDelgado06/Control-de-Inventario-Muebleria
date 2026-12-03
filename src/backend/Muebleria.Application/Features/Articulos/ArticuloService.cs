@@ -225,7 +225,7 @@ public class ArticuloService(IAppDbContext db, IUsuarioActual actual)
             throw new DomainException($"La ubicación \"{ubicacion.Nombre}\" está desactivada.");
 
         if (categoria.TipoInventario == TipoInventario.Acabado && req.FechaVencimiento is null)
-            throw new DomainException("Los productos de acabado necesitan fecha de vencimiento (RF-12).");
+            throw new DomainException("Los productos de acabado necesitan fecha de vencimiento.");
 
         a.Nombre = req.Nombre.Trim();
         a.CategoriaId = categoria.Id;

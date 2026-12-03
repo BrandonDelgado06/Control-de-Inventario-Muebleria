@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import {
-  Autocomplete, Box, Button, Card, CardActionArea, CardContent, Chip, MenuItem, Paper, Stack, Table, TableBody, TableCell, TableHead,
+  Autocomplete, Box, Button, Card, CardActionArea, CardContent, MenuItem, Paper, Stack, Table, TableBody, TableCell, TableHead,
   TableRow, TextField, Typography,
 } from '@mui/material'
 import PictureAsPdfOutlined from '@mui/icons-material/PictureAsPdfOutlined'
@@ -84,7 +84,6 @@ export function ReportesPage() {
               <CardContent sx={{ p: 1.5 }}>
                 <Stack direction="row" sx={{ justifyContent: 'space-between', gap: 1 }}>
                   <Typography sx={{ fontWeight: 600 }}>{t.titulo}</Typography>
-                  <Chip size="small" variant="outlined" label={t.requerimiento} />
                 </Stack>
                 <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>{t.descripcion}</Typography>
               </CardContent>

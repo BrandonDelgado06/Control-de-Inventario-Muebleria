@@ -58,8 +58,8 @@ public class DbSeeder(AppDbContext db, IHasherContrasenas hasher, IConfiguration
     {
         var valores = new (string clave, string valor, string desc)[]
         {
-            ("alertas.dias_vencimiento", "30", "Días de anticipación para avisar que un producto de acabado está por vencer (RF-31)."),
-            ("sesion.minutos_inactividad", "30", "Minutos sin actividad antes de cerrar la sesión (RF-01)."),
+            ("alertas.dias_vencimiento", "30", "Días de anticipación para avisar que un producto de acabado está por vencer."),
+            ("sesion.minutos_inactividad", "30", "Minutos sin actividad antes de cerrar la sesión."),
         };
         foreach (var (clave, valor, desc) in valores)
             if (!await db.Configuraciones.AnyAsync(c => c.Clave == clave, ct))

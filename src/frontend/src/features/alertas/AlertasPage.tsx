@@ -47,7 +47,7 @@ export function AlertasPage() {
           </Alert>
         )}
 
-        <Seccion icono={<Inventory2Outlined />} titulo="Stock mínimo" requisito="RF-30 · Existencia igual o menor al mínimo definido" cantidad={data.stockMinimo.length} tono="warning">
+        <Seccion icono={<Inventory2Outlined />} titulo="Stock mínimo" requisito="Existencia igual o menor al mínimo definido" cantidad={data.stockMinimo.length} tono="warning">
           <Table size="small">
             <TableHead><TableRow><TableCell>Artículo</TableCell><TableCell>Ubicación</TableCell><TableCell>Existencia</TableCell><TableCell align="right">Mínimo</TableCell><TableCell align="right">Faltan</TableCell></TableRow></TableHead>
             <TableBody>
@@ -64,7 +64,7 @@ export function AlertasPage() {
           </Table>
         </Seccion>
 
-        <Seccion icono={<EventBusyOutlined />} titulo="Productos por vencer" requisito={`RF-31 · Vencidos o que vencen en los próximos ${data.diasAnticipacion} días`} cantidad={data.vencimientos.length} tono="error">
+        <Seccion icono={<EventBusyOutlined />} titulo="Productos por vencer" requisito={`Vencidos o que vencen en los próximos ${data.diasAnticipacion} días`} cantidad={data.vencimientos.length} tono="error">
           <Table size="small">
             <TableHead><TableRow><TableCell>Producto</TableCell><TableCell>Lote</TableCell><TableCell>Vence</TableCell><TableCell align="right">Existencia</TableCell><TableCell /></TableRow></TableHead>
             <TableBody>
@@ -84,7 +84,7 @@ export function AlertasPage() {
           </Table>
         </Seccion>
 
-        <Seccion icono={<HandymanOutlined />} titulo="Herramientas sin devolver" requisito="RF-32 · Fuera del taller después de la fecha prevista" cantidad={data.herramientasSinDevolver.length} tono="error">
+        <Seccion icono={<HandymanOutlined />} titulo="Herramientas sin devolver" requisito="Fuera del taller después de la fecha prevista" cantidad={data.herramientasSinDevolver.length} tono="error">
           <Table size="small">
             <TableHead><TableRow><TableCell>Herramienta</TableCell><TableCell>Responsable</TableCell><TableCell>Destino</TableCell><TableCell>Debía volver</TableCell><TableCell align="right">Retraso</TableCell></TableRow></TableHead>
             <TableBody>
@@ -119,7 +119,7 @@ function ConfigAnticipacion({ actual }: { actual: number }) {
       <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ alignItems: { sm: 'center' } }}>
         <Box sx={{ flex: 1 }}>
           <Typography variant="h2">Anticipación de vencimiento</Typography>
-          <Typography variant="body2" color="text.secondary">Con cuántos días de anticipación avisar que un producto de acabado está por vencer (RF-31).</Typography>
+          <Typography variant="body2" color="text.secondary">Con cuántos días de anticipación avisar que un producto de acabado está por vencer.</Typography>
         </Box>
         <TextField id="dias-anticipacion" type="number" value={dias} onChange={(e) => setDias(e.target.value)} sx={{ width: 140 }}
           slotProps={{ input: { endAdornment: <InputAdornment position="end">días</InputAdornment> }, htmlInput: { min: 1, max: 365 } }} />
